@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A Letter for You</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Georgia", serif;
+        background: #1e1e2f;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        overflow-y: auto; /* allow scroll if content is long */
+        padding: 20px;
+      }
+      #bgVideo {
+        width: 100%;
+        max-height: 250px;
+        object-fit: cover;
+        display: block;
+        margin-bottom: 20px;
+        border-radius: 10px;
+      }
+      .intro {
+        text-align: center;
+        font-size: 1.4rem;
+        margin-bottom: 30px;
+        transition: opacity 1s ease;
+      }
+      .btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+        background: #f5eeef;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        color: rgb(5, 2, 2);
+        transition: 0.3s;
+        margin-bottom: 20px;
+      }
+      .btn:hover {
+        background: #b1acad;
+      }
+      .letter {
+        display: none;
+        background: repeating-linear-gradient(
+          to bottom,
+          #fdf6e3 0px,
+          #fdf6e3 27px,
+          #d2d2d2 28px
+        );
+        color: #333;
+        padding: 30px 30px 30px 70px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 600px;
+        min-height: 300px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        font-size: 1.1rem;
+        line-height: 1.6;
+        text-align: left;
+        position: relative;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+        font-family: "Courier New", monospace;
+        margin-bottom: 80px; /* space above music button */
+      }
+      .letter p {
+        margin-top: -40px;
+      }
+      .letter::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 25px;
+        height: 100%;
+        background-image: radial-gradient(circle, #1e1e2f 6px, transparent 7px);
+        background-size: 25px 40px;
+        background-repeat: repeat-y;
+        background-position: center;
+        pointer-events: none;
+      }
+      /* Music button */
+      #musicControl {
+        position: fixed;
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 18px;
+        font-size: 0.9rem;
+        background: #f5eeef;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        color: #000;
+        transition: 0.3s;
+      }
+      #musicControl:hover {
+        background: #b1acad;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Video on top -->
+    <video id="bgVideo" autoplay muted loop playsinline>
+      <source src="yourvideo.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="intro" id="introText">
+      i hope you read this, even if it's too late.
+    </div>
+    <button class="btn" onclick="showLetter()">Read it</button>
+
+    <div class="letter" id="letterBox">
+      <p id="typedText"></p>
+    </div>
+
+    <!-- Music player -->
+    <audio id="bgMusic" loop>
+      <source src="yourmusic.mp3" type="audio/mp3" />
+      Your browser does not support the audio element.
+    </audio>
+    <button id="musicControl">Play Music</button>
+
+    <script>
+      const message = `
+Hi, I think it’s time to say goodbye na rin — baby, bae, mommy… kahit ano pa itawag ko, ikaw pa rin ‘yon.
+
+We both tried. We suffered. We faced challenges. Pero despite all that, may isa sa’tin ang nag-give up, and I’m still wondering why. Hindi naman ako napagod, hindi naman ako sumuko, ‘di ba? wala ng kukulit na babyshark sa'yo, hihihi.
+Yes, you’re free now, sa wakas. And just like these lyrics say po
+
+I’ll be your crying shoulder,  
+I’ll be love’s suicide,  
+I’ll be better when I’m older,  
+I’ll be the greatest fan of your life.
+`;
+
+      function showLetter() {
+        document.getElementById("introText").style.opacity = 0;
+        document.querySelector(".btn").style.display = "none";
+
+        setTimeout(() => {
+          const letterBox = document.getElementById("letterBox");
+          const typedText = document.getElementById("typedText");
+          letterBox.style.display = "block";
+          let i = 0;
+
+          function typeWriter() {
+            if (i < message.length) {
+              typedText.innerHTML += message.charAt(i);
+              i++;
+              setTimeout(typeWriter, 30);
+              window.scrollTo(0, document.body.scrollHeight); // auto scroll as it types
+            }
+          }
+          typeWriter();
+        }, 600);
+      }
+
+      // Music control
+      const music = document.getElementById("bgMusic");
+      const musicBtn = document.getElementById("musicControl");
+
+      musicBtn.addEventListener("click", () => {
+        if (music.paused) {
+          music.play();
+          musicBtn.textContent = "Pause Music";
+        } else {
+          music.pause();
+          musicBtn.textContent = "Play Music";
+        }
+      });
+    </script>
+  </body>
+</html>
